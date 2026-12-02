@@ -113,7 +113,7 @@
     const body = ["POST", "PATCH", "PUT"].includes(method) ? await request.json().catch(() => ({})) : params;
     const single = request.headers.get("accept")?.includes("object+json");
     const one = (row) => respond(single ? row : [row]);
-    const petId = body.p_pet_id || (params.pet_id?.startsWith("eq.") ? params.pet_id.slice(3) : undefined);
+    const petId = body.p_pet_id || body.pet_id || (params.pet_id?.startsWith("eq.") ? params.pet_id.slice(3) : undefined);
     const pet = state.pets.find(p => p.id === petId);
     const records = state.glucose.filter(g => g.pet_id === petId);
     const schedules = state.schedules.filter(s => s.pet_id === petId);
